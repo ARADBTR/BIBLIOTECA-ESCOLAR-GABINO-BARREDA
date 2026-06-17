@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca Escolar - Espacio de lectura y aprendizaje para estudiantes">
+    <title>Biblioteca Escolar | Inicio</title>
+    
+    <style>
+        /* PALETA: Azules y dorados - colores institucionales que transmiten confianza y conocimiento */
+        :root {
+            --color-primario: #1e40af;
+            --color-secundario: #f59e0b;
+            --color-fondo: #f8fafc;
+            --color-texto: #1e293b;
+            --color-blanco: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --blur-amount: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== BANNER EDITABLE LIQUID GLASS ===== */
+        .banner-promo {
+            background: rgba(245, 158, 11, 0.75);
+            backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+            color: var(--color-blanco);
+            text-align: center;
+            padding: 16px 60px 16px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+            animation: slideDown 0.5s ease;
+            z-index: 999;
+        }
+
+        .banner-promo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: brillo 3s infinite;
+        }
+
+        @keyframes brillo {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+        }
+
+        .banner-promo .banner-texto {
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-promo .editar-banner {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-left: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-promo .editar-banner:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .banner-promo .cerrar-banner {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            line-height: 1;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .banner-promo .cerrar-banner:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        /* ===== TEXTOS JUSTIFICADOS ===== */
+        p {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            word-spacing: -0.05em;
+        }
+
+        .hero p {
+            text-align: center;
+        }
+
+        .card p, .nosotros-grid p {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .info p {
+            text-align: left;
+        }
+
+        /* ===== HEADER Y MEN  FUNCIONAL ===== */
+        header {
+            background: var(--color-primario);
+            color: var(--color-blanco);
+            padding: 1rem 0;
+            position: sticky;
+            top: 48px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .menu a {
+            color: var(--color-blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            letter-spacing: 0.01em;
+        }
+
+        .menu a:hover {
+            color: var(--color-secundario);
+        }
+        /* ===== HERO - BIENVENIDA CON IMAGEN ===== */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.85), rgba(30, 64, 175, 0.9)), 
+                        url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&h=600&fit=crop') center/cover no-repeat;
+            color: var(--color-blanco);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== CONTENEDOR Y SECCIONES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            color: var(--color-primario);
+            font-size: 2.3rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--color-secundario);
+            padding-left: 1rem;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--color-primario);
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.01em;
+            font-weight: 600;
+        }
+
+        /* ===== NOSOTROS: HISTORIA, MISI N, VISI N, OBJETIVO ===== */
+        .card {
+            background: var(--color-blanco);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* ===== OFERTA EDUCATIVA ===== */
+        .niveles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .nivel {
+            background: var(--color-primario);
+            color: var(--color-blanco);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .nivel:hover {
+            background: #1d3666;
+            transform: translateY(-2px);
+        }
+
+        /* ===== GALER A CON PRODUCTOS Y PRECIOS ===== */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .galeria-item {
+            background: var(--color-blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .galeria-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .galeria-item .info {
+            padding: 1rem;
+        }
+
+        .galeria-item .info strong {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .precio {
+            color: var(--color-secundario);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== CONTACTO Y FORMULARIO ===== */
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contacto-grid p {
+            text-align: left;
+            margin-bottom: 0.6rem;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        form button {
+            background: var(--color-primario);
+            color: var(--color-blanco);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            letter-spacing: 0.02em;
+        }
+
+        form button:hover {
+            background: #1d3666;
+        }
+
+        /* ===== FOOTER CON ENLACES EXTERNOS ===== */
+        footer {
+            background: var(--color-texto);
+            color: var(--color-blanco);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--color-secundario);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            header {
+                top: 52px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+            p {
+                text-align: left;
+                hyphens: none;
+            }
+            .banner-promo {
+                padding: 14px 50px 14px 15px;
+                font-size: 0.85rem;
+            }
+            .banner-promo .editar-banner {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+                margin-left: 8px;
+            }
+            .banner-promo .cerrar-banner {
+                width: 28px;
+                height: 28px;
+                font-size: 1.2rem;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BANNER EDITABLE LIQUID GLASS -->
+    <div class="banner-promo" id="bannerPromo">
+<span class="banner-texto" id="bannerTexto"> INSCRIPCIONES ABIERTAS! Ciclo Escolar 2026-2027 </span></div>
+
+    <!-- HEADER CON MEN  DE NAVEGACI N FUNCIONAL -->
+    <header>
+        <nav>
+            <div class="logo"> GABINO BARREDA</div>
+            <ul class="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#oferta">Oferta Educativa</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCI N INICIO: BIENVENIDA E IMAGEN PRINCIPAL -->
+    <section class="hero" id="inicio">
+        <h1>Hola Bienvenidos</h1>
+        <p>Tu espacio de aprendizaje, lectura e imaginacion. Fomentamos el conocimiento y la creatividad en toda nuestra comunidad educativa.</p>
+    </section>
+
+    <div class="container">
+
+        <!-- SECCI N NOSOTROS: HISTORIA, MISI N, VISI N Y OBJETIVO -->
+        <section id="nosotros">
+            <h2>Nosotros</h2>
+            
+            <div class="card">
+                <h3> Historia</h3>
+                <p>
+                    Hace algunos años, un grupo de maestros de nuestra escuela nota que muchos estudiantes tenian ganas de leer y aprender mas, 
+                    pero no contaban con un lugar tranquilo ni con los libros adecuados para hacerlo.
+                </p>
+                <p style="margin-top: 1rem;">
+                    Con el deseo de cambiar eso, los docentes se organizaron fuera de su horario de clases. Recolectaron libros donados por las familias, 
+                    la comunidad y por ellos mismos. Pintaron las paredes, acomodaron estantes y convirtieron un salon poco usado en un espacio calido y lleno de vida.
+                </p>
+                <p style="margin-top: 1rem;">
+                    Asi nacio la <strong>Biblioteca Escolar</strong>, fundada por maestros que creian que leer abre puertas. 
+                    Desde el primer dia se convirtio en el corazon de la escuela: un lugar donde se comparten ideas, se hacen proyectos y se enciende la curiosidad.
+                </p>
+            </div>
+
+            <div class="nosotros-grid">
+                <div class="card">
+                    <h3> Mision</h3>
+                    <p>
+                        Brindar acceso libre y organizado a recursos educativos, literarios y digitales que impulsen el aprendizaje autonomo, 
+                        la investigacion y el amor por la lectura. Apoyamos a estudiantes, docentes y padres en su proceso formativo.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3> Vision</h3>
+                    <p>
+                        Ser el centro de referencia educativa y cultural de la comunidad, reconocido por su innovacion y servicio de calidad. 
+                        Aspiramos a formar lectores criticos, responsables y apasionados por el conocimiento del siglo XXI.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3> Objetivo</h3>
+                    <p>
+                        Fortalecer las competencias lectoras de todos los alumnos, apoyar el trabajo docente y promover actividades culturales 
+                        en un espacio seguro para estudiar, investigar y desarrollar el potencial academico y personal.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCI N OFERTA EDUCATIVA: NIVELES ACAD MICOS -->
+        <section id="oferta">
+		<!-- OFERTA EDUCATIVA CON ENLACES -->
+    <section id="oferta">
+        <h2>Oferta Educativa</h2>
+        <p>Contamos con recursos y servicios para todos los niveles acad&eacute;micos de nuestra instituci&oacute;n:</p>
+        <div class="niveles">
+            <a href="file:/Biblioteca%20escolar.zip/prescolar.html" class="nivel">Preescolar</a>
+            <a href="file:/Biblioteca%20escolar.zip/primaria.html" class="nivel">Primaria</a>
+            <a href="file:/Biblioteca%20escolar.zip/secundaria.html" class="nivel">Secundaria</a>
+            <a href="file:/Biblioteca%20escolar.zip/bachillerato.html" class="nivel">Bachillerato</a>
+            <a href="file:/Biblioteca%20escolar.zip/taller%20de%20lectura.html" class="nivel">Talleres de lectura</a>
+        </div>
+    </section>
+	<!-- INICIO DEL SLIDER BIBLIOTECA -->
+<div class="slider">
+
+  <div class="slide active">
+    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&h=500&fit=crop" alt="Biblioteca con libros">
+    <div class="texto-slide">Biblioteca Escolar GABINO BARREDA</div>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&h=500&fit=crop" alt="Estudiantes leyendo">
+    <div class="texto-slide">Espacios para estudio y lectura</div>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&h=500&fit=crop" alt="Computadoras para investigacion">
+    <div class="texto-slide">Computadoras con internet gratis</div>
+  </div>
+
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&h=500&fit=crop" alt="Libros y lectura">
+    <div class="texto-slide">Mas de 3000 titulos disponibles</div>
+  </div>
+
+  <!-- Botones de navegacion -->
+  <a class="prev" onclick="cambiarSlide(-1)">&#10094;</a>
+  <a class="next" onclick="cambiarSlide(1)">&#10095;</a>
+
+</div>
+
+<!-- Puntitos de abajo -->
+<div class="puntos">
+  <span class="punto active" onclick="irSlide(1)"></span>
+  <span class="punto" onclick="irSlide(2)"></span>
+  <span class="punto" onclick="irSlide(3)"></span>
+  <span class="punto" onclick="irSlide(4)"></span>
+</div>
+
+<style>
+.slider {
+  max-width: 1000px;
+  position: relative;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px #ccc;
+}
+
+.slide {
+  display: none;
+  position: relative;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.texto-slide {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 24px;
+  padding: 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.prev,.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 30px;
+  background-color: rgba(0, 0, 0, 0.5);
+  user-select: none;
+  border-radius: 5px;
+}
+
+.next {
+  right: 10px;
+}
+
+.prev {
+  left: 10px;
+}
+
+.prev:hover,.next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.puntos {
+  text-align: center;
+  padding: 15px;
+}
+
+.punto {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 5px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.punto.active,.punto:hover {
+  background-color: #007AFF;
+}
+
+@media (max-width: 768px) {
+ .slide img {
+    height: 250px;
+  }
+ .texto-slide {
+    font-size: 16px;
+    padding: 10px;
+  }
+}
+</style>
+
+<script>
+var slideActual = 1;
+mostrarSlide(slideActual);
+
+function cambiarSlide(n) {
+  mostrarSlide(slideActual += n);
+}
+
+function irSlide(n) {
+  mostrarSlide(slideActual = n);
+}
+
+function mostrarSlide(n) {
+  var i;
+  var slides = document.getElementsByClassName("slide");
+  var puntos = document.getElementsByClassName("punto");
+
+  if (n > slides.length) {slideActual = 1}
+  if (n < 1) {slideActual = slides.length}
+
+  for (i = 0; i < slides.length; i++) {
+    slides[i].classList.remove("active");
+  }
+
+  for (i = 0; i < puntos.length; i++) {
+    puntos[i].classList.remove("active");
+  }
+
+  slides[slideActual-1].classList.add("active");
+  puntos[slideActual-1].classList.add("active");
+}
+
+// Pasar slides automaticamente cada 4 segundos
+setInterval(function() {
+  cambiarSlide(1);
+}, 4000);
+</script>
+
+            </div>
+        </section>
+
+        <!-- SECCI N GALER A: FOTOS E INSTALACIONES CON PRODUCTOS Y PRECIOS -->
+        <section id="galeria">
+            <h2>Galeria</h2>
+            <p>Conoce nuestras instalaciones, eventos y materiales disponibles.</p>
+           
+       <div class="galeria-grid">
+    <!-- Imagen desde link externo 1 -->
+    <div class="galeria-item">
+        <img src="https://sic.cultura.gob.mx/images/125144" alt="Biblioteca">
+        <div class="info">
+            <strong>Sala de Lectura Principal</strong>
+            <p>Espacio silencioso con capacidad para 40 estudiantes.</p>
+        </div>
+    </div>
+    
+    <!-- Imagen desde link externo 2 -->
+    <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&h=300&fit=crop" alt="Libros">
+        <div class="info">
+            <strong>Feria del Libro 2025</strong>
+            <p>Actividad anual para fomentar la lectura.</p>
+        </div>
+    </div>
+    
+    <!-- Imagen desde link externo 3 -->
+    <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&h=300&fit=crop" alt="Estudiantes">
+        <div class="info">
+            <strong>Libro de Ciencias </strong>
+            <p>Material de apoyo actualizado.</p>
+          
+        </div>
+    </div>
+</div>
+        </section>
+
+        <!-- SECCI N CONTACTO: DIRECCI N, TEL FONO, CORREO Y FORMULARIO -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contacto-grid">
+                <div>
+                    <h3>Informacion de contacto</h3>
+                    <p><strong> Direccion:</strong> Col. Centro, Kantunlkin</p>
+                    <p><strong> Telefono:</strong> 9844522590</p>
+                    <p><strong> Correo:</strong> contacto@bibliotecaescolar.edu</p>
+                    <p><strong> Horario:</strong> Lunes a Viernes 8:00 - 16:00 hrs</p>
+                </div>
+                
+                <!-- FORMULARIO DE CONTACTO -->
+                <form>
+                    <h3>Escribenos</h3>
+                    <input type="text" placeholder="Tu nombre completo" required>
+                    <input type="email" placeholder="Tu correo electronico" required>
+                    <textarea rows="5" placeholder="Escribe tu mensaje aqui..." required></textarea>
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER CON ENLACES EXTERNOS E INTERNOS -->
+    <footer>
+        <p> 2026 Biblioteca Escolar. Todos los derechos reservados.</p>
+        <p style="margin-top: 0.8rem;">
+            Enlaces utiles: 
+            <a href="https://www.gob.mx/sep" target="_blank" rel="noopener">SEP</a> | 
+            <a href="https://www.unesco.org/es" target="_blank" rel="noopener">UNESCO</a> | 
+            <a href="#inicio">Volver arriba</a>
+        </p>
+    </footer>
+
+    <script>
+        // Funci n para editar el banner
+        function editarBanner() {
+            const textoActual = document.getElementById('bannerTexto').textContent;
+            const nuevoTexto = prompt('Escribe el nuevo mensaje del banner:', textoActual);
+            
+            if (nuevoTexto && nuevoTexto.trim() !== '') {
+                document.getElementById('bannerTexto').textContent = nuevoTexto;
+                localS
